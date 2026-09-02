@@ -4,150 +4,14 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <title>تعیین گروه رنگی مواد غذایی v1.3</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: Tahoma, sans-serif;
-      background-color: #f9f9f9;
-      direction: rtl;
-      padding: 5px;
-    }
-    header {
-      background-color: #3D8632;
-      color: #fff;
-      padding: 2px;
-      border-radius: 2px;
-      text-align: center;
-      margin-bottom: 15px;
-    }
-    header small {
-      display: block;
-      margin-top: 4px;
-      font-size: 14px;
-      color: #e0e0e0;
-    }
-    table {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto 10px;
-      border-collapse: collapse;
-      background-color: #fff;
-    }
-    th, td {
-      border: 2px solid #000000;
-      padding: 5px;
-      text-align: center;
-      vertical-align: middle;
-      font-size: 14px;
-    }
-    th {
-      background-color: #BEB567;
-    }
-    input, select {
-      width: 100%;
-      padding: 8px;
-      margin: 1px 0;
-      box-sizing: border-box;
-      text-align: center;
-      font-weight: bold;
-      font-size: 16px;
-      height: 35px;
-    }
-    .green  { background-color: #7AB52A; color: #256029; }
-    .orange { background-color: #FFCC00; color: #000; }
-    .red    { background-color: #E00815; color: #FFF; }
-    .white  { background-color: #FFFFFF; color: #000; }
-    .float-container {
-      position: fixed;
-      bottom: 250px;
-      right: 20px;
-      display: flex;
-      flex-direction: column-reverse;
-      gap: 10px;
-      z-index: 100;
-    }
-    .float-btn {
-      width: 56px;
-      height: 56px;
-      border: none;
-      border-radius: 50%;
-      background-color: #2563EB;
-      color: #fff;
-      font-size: 24px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    }
-    .float-btn:hover {
-      background-color: #1E40AF;
-    }
-    @media print {
-      body * { visibility: hidden; }
-      #exportArea, #exportArea * { visibility: visible; }
-      #exportArea { position: absolute; top: 0; left: 0; width: 100%; }
-      table, th, td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
-    /* پنجره راهنما */
-    #helpOverlay {
-      position: fixed; top:0; left:0; right:0; bottom:0;
-      background: rgba(0,0,0,0.6); display: none;
-      align-items: center; justify-content: center; z-index: 200;
-    }
-    #helpOverlay .box {
-      background-color: #fff; padding:20px; border-radius:8px;
-      max-width:500px; width:90%; position:relative;
-      box-shadow:0 4px 12px rgba(0,0,0,0.2); text-align:right;
-      line-height:1.6;
-    }
-    #helpOverlay .close-btn {
-      position:absolute; top:10px; left:10px;
-      width:28px; height:28px; border:none; border-radius:50%;
-      background-color:#e53e3e; color:#fff; font-size:18px;
-      cursor:pointer;
-    }
-    #helpOverlay h3 { margin-top:0; font-size:18px; text-align:center; }
-    #helpOverlay ol { padding-right:20px; }
-    #helpOverlay li { margin-bottom:8px; }
-    #helpOverlay .contact { margin-top:15px; font-size:14px; }
-    #helpOverlay .contact div { margin-bottom:4px; }
 
-    /* پیام خوش‌آمدگویی */
-    #welcomeOverlay {
-      position: fixed; top:0; left:0; right:0; bottom:0;
-      background: linear-gradient(115deg, #2163EB, #2CA7EC);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 300;
-    }
-    #welcomeOverlay .box {
-      background: #fff; padding:40px; border-radius:12px;
-      text-align:center; max-width:500px; width:90%;
-      box-shadow:0 4px 12px rgba(0,0,0,0.3);
-      animation: fadeInOut 5s forwards;
-    }
-    #welcomeOverlay .box h2 {
-      font-family:'Dancing Script', cursive; font-size:22px;
-      margin-bottom:10px; color:#333;
-    }
-    #welcomeOverlay .box p {
-      font-size:16px; color:#333; margin-bottom:15px;
-    }
-    #welcomeOverlay .spinner {
-      margin: 0 auto 15px; width:40px; height:40px;
-      border:4px solid #f3f3f3; border-top:4px solid #2563EB;
-      border-radius:50%; animation:spin 1s linear infinite;
-    }
-    #welcomeOverlay .box small {
-      display:block; margin-top:10px; font-size:13px; color:#666;
-    }
-    @keyframes spin { to{transform:rotate(360deg);} }
-    @keyframes fadeInOut {
-      0%{opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{opacity:0;visibility:hidden;}
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
+
 <body>
 
   <!-- پیام خوش‌آمدگویی -->
@@ -170,7 +34,9 @@
   <!-- فرم ورودی -->
   <table>
     <tr><th>نام ماده غذایی</th><td><input id="foodName" oninput="render()"></td></tr>
-    <tr><th>نوع ماده غذایی (جامد/مایع)</th>
+
+    <tr>
+      <th>نوع ماده غذایی (جامد/مایع)</th>
       <td>
         <select id="foodType" onchange="updateServingUnits(); render()">
           <option value="جامد">جامد</option>
@@ -178,21 +44,28 @@
         </select>
       </td>
     </tr>
+
     <tr><th>اندازه سهم</th><td><input type="number" id="servingSize" oninput="render()" placeholder="مثلاً 50"></td></tr>
+
     <tr><th>واحد سهم</th><td><select id="servingUnit" onchange="render()"></select></td></tr>
-    <tr><th>معیار سهم</th><td>
-      <input id="servingCriterion" list="servingList" placeholder="جستجو یا وارد کنید" oninput="render()">
-      <datalist id="servingList">
-        <option value="1 قاشق چایخوری"><option value="1 قاشق مرباخوری">
-        <option value="1 قاشق غذاخوری"><option value="2 قاشق غذاخوری">
-        <option value="1 فنجان"><option value="1/2 فنجان">
-        <option value="1/2 عدد"><option value="1 عدد"><option value="2 عدد">
-        <option value="3 عدد"><option value="5 عدد"><option value="7 عدد">
-        <option value="5 تکه"><option value="7 تکه">
-        <option value="10 اسلایس"><option value="11 اسلایس">
-        <option value="12 اسلایس"><option value="13 اسلایس">
-      </datalist>
-    </td></tr>
+
+    <tr>
+      <th>معیار سهم</th>
+      <td>
+        <input id="servingCriterion" list="servingList" placeholder="جستجو یا وارد کنید" oninput="render()">
+        <datalist id="servingList">
+          <option value="1 قاشق چایخوری"><option value="1 قاشق مرباخوری">
+          <option value="1 قاشق غذاخوری"><option value="2 قاشق غذاخوری">
+          <option value="1 فنجان"><option value="1/2 فنجان">
+          <option value="1/2 عدد"><option value="1 عدد"><option value="2 عدد">
+          <option value="3 عدد"><option value="5 عدد"><option value="7 عدد">
+          <option value="5 تکه"><option value="7 تکه">
+          <option value="10 اسلایس"><option value="11 اسلایس">
+          <option value="12 اسلایس"><option value="13 اسلایس">
+        </datalist>
+      </td>
+    </tr>
+
     <tr><th>انرژی (kcal) در 100g</th><td><input type="number" id="energy100" oninput="render()"></td></tr>
     <tr><th>قند (g) در 100g</th><td><input type="number" id="sugar100" oninput="render()"></td></tr>
     <tr><th>چربی (g) در 100g</th><td><input type="number" id="fat100" oninput="render()"></td></tr>
@@ -201,7 +74,9 @@
   </table>
 
   <!-- ناحیه خروجی -->
-  <div id="exportArea"><div id="resultContainer"></div></div>
+  <div id="exportArea">
+    <div id="resultContainer"></div>
+  </div>
 
   <!-- دکمه‌های شناور -->
   <div class="float-container">
@@ -237,162 +112,6 @@
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script>
-    const thresholds = {
-      جامد: {
-        fat:   { base:100, small:[3,17.5], large:[21] },
-        sugar: { base:100, small:[5,22.5], large:[27] },
-        salt:  { base:100, small:[0.3,1.5], large:[1.8] },
-        trans: { base:100, small:[0.5,2],   large:[2] }
-      },
-      مایع: {
-        fat:   { base:150, small:[1.5,8.75],  large:[10.5] },
-        sugar: { base:150, small:[2.5,11.25], large:[13.5] },
-        salt:  { base:150, small:[0.3,0.75],  large:[0.9] },
-        trans: { base:150, small:[0.5,2],     large:[2] }
-      }
-    };
-    const translations = {
-      'انرژی':'Energy','قند':'Sugar','چربی':'Fat','نمک':'Salt','اسیدچرب ترانس':'TFA'
-    };
-
-    function updateServingUnits() {
-      const type = document.getElementById("foodType").value;
-      const sel  = document.getElementById("servingUnit");
-      sel.innerHTML = "";
-      const unit = type === "جامد" ? "گرم" : "میلی‌لیتر";
-      sel.appendChild(Object.assign(
-        document.createElement("option"),
-        { value: unit, textContent: unit }
-      ));
-    }
-
-    function getColor(nutrient, per100, rawVal, size, type) {
-      const cfg      = thresholds[type][nutrient];
-      const [g,o]    = cfg.small;
-      const [m]      = cfg.large;
-      const useRaw   = size > cfg.base;
-      const value    = useRaw ? rawVal : per100;
-      const orangeTh = useRaw ? m : o;
-      if (value > orangeTh) return 'red';
-      if (value > g)        return 'orange';
-      return 'green';
-    }
-
-    function render() {
-      const name = document.getElementById("foodName").value.trim();
-      const size = +document.getElementById("servingSize").value;
-      if (!name || size <= 0) {
-        document.getElementById("resultContainer").innerHTML = "";
-        return;
-      }
-      const type     = document.getElementById("foodType").value;
-      const crit     = document.getElementById("servingCriterion").value;
-      const unit     = document.getElementById("servingUnit").value;
-      const e100     = +document.getElementById("energy100").value;
-      const s100     = +document.getElementById("sugar100").value;
-      const f100     = +document.getElementById("fat100").value;
-      const sa100    = +document.getElementById("salt100").value;
-      const t100     = +document.getElementById("trans100").value;
-      const sugarStr = document.getElementById("sugar100").value;
-      const fatStr   = document.getElementById("fat100").value;
-      const saltStr  = document.getElementById("salt100").value;
-      const transStr = document.getElementById("trans100").value;
-
-      const raws = [
-        isNaN(e100)  ? NaN : e100  * size/100,
-        isNaN(s100)  ? NaN : s100  * size/100,
-        isNaN(f100)  ? NaN : f100  * size/100,
-        isNaN(sa100) ? NaN : sa100 * size/100,
-        isNaN(t100)  ? NaN : t100  * size/100
-      ];
-      const vals = raws.map(v => isNaN(v) ? "" : v.toFixed(3));
-
-      const classes = [
-        '',
-        sugarStr === '' ? 'white' : getColor('sugar',  s100, raws[1], size, type),
-        fatStr   === '' ? 'white' : getColor('fat',    f100, raws[2], size, type),
-        saltStr  === '' ? 'white' : getColor('salt',   sa100, raws[3], size, type),
-        transStr === '' ? 'white' : getColor('trans',   t100, raws[4], size, type)
-      ];
-
-      const shareLabel = crit
-        ? `${crit} ${name} – ${size} ${unit}`
-        : `${name} – ${size} ${unit}`;
-
-      let html = `<table>
-        <tr><th>ماده مغذی / Nutrient</th><th> اندازه سهم(${shareLabel})</th></tr>`;
-      ['انرژی','قند','چربی','نمک','اسیدچرب ترانس'].forEach((fa,i)=>{
-        const en      = translations[fa];
-        const unitLbl = i===0?'کیلوکالری':'گرم';
-        html += `<tr class="${classes[i]}"><td>${fa}/${en}</td><td>${vals[i]} ${unitLbl}</td></tr>`;
-      });
-      html += '</table>';
-      document.getElementById("resultContainer").innerHTML = html;
-    }
-
-    function saveAsPNG() {
-      const name = document.getElementById("foodName").value.trim() || 'table';
-      html2canvas(document.getElementById("exportArea"), { backgroundColor: null, scale: 2 })
-        .then(canvas => {
-          const link = document.createElement("a");
-          link.href     = canvas.toDataURL("image/png");
-          link.download = `${name.replace(/\s+/g,'_')}.png`;
-          link.click();
-        });
-    }
-
-    function exportExcel() {
-      const name = document.getElementById("foodName").value.trim() || 'table';
-      const html = document.getElementById("resultContainer").innerHTML;
-      const blob = new Blob(
-        [`<html><meta charset="utf-8"><body>${html}</body></html>`],
-        { type:'application/vnd.ms-excel' }
-      );
-      const link = document.createElement("a");
-      link.href     = URL.createObjectURL(blob);
-      link.download = `${name.replace(/\s+/g,'_')}.xls`;
-      link.click();
-    }
-
-    function printTable() { window.print(); }
-
-    function clearInputs() {
-      document.querySelectorAll("input").forEach(i => i.value = "");
-      document.getElementById("foodType").value = "جامد";
-      document.getElementById("servingCriterion").value = "";
-      updateServingUnits();
-      document.getElementById("resultContainer").innerHTML = "";
-    }
-
-    function toggleHelp() {
-      const overlay = document.getElementById("helpOverlay");
-      overlay.style.display = overlay.style.display === 'flex' ? 'none' : 'flex';
-    }
-
-    window.addEventListener("DOMContentLoaded", ()=>{
-      updateServingUnits();
-      setTimeout(()=>{
-        const w = document.getElementById("welcomeOverlay");
-        if (w) w.style.display = 'none';
-      }, 5000);
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        const inputs = Array.from(document.querySelectorAll("input, select"));
-        const idx    = inputs.indexOf(document.activeElement);
-        if (idx > -1) {
-          e.preventDefault();
-          if (idx + 1 < inputs.length) inputs[idx + 1].focus();
-          else render();
-        }
-      }
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
-
-
-
