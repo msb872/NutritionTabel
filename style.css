@@ -62,6 +62,7 @@ input, select {
   body * { visibility: hidden; }
   #exportArea, #exportArea * { visibility: visible; }
   #exportArea { position: absolute; top: 0; left: 0; width: 100%; }
+  .float-container { display: none; }
   table, th, td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
@@ -161,4 +162,8 @@ input, select {
   10%{opacity:1;}
   90%{opacity:1;}
   100%{opacity:0;visibility:hidden;}
+}
+@media (max-width: 420px) {
+  .float-container { gap: 5px; padding: 0 4px; }
+  .float-btn { width: 46px; height: 46px; flex-basis: 46px; font-size: 21px; }
 }
