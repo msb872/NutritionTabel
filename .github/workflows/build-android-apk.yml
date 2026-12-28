@@ -9,6 +9,7 @@ on:
       - 'app.js'
       - 'style.css'
       - 'favicon.png'
+      - '1and1group-logo.jpg'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/build-android-apk.yml'
@@ -50,6 +51,41 @@ jobs:
 
       - name: Add Android platform
         run: npx cap add android
+
+      - name: Generate Android launcher icons from company logo
+        run: |
+          python3 -m pip install --user Pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+
+          source = Image.open("1and1group-logo.jpg").convert("RGB")
+          # Keep the complete logo visible on a clean white square.
+          def make_icon(size, safe=False):
+              canvas = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+              margin = int(size * (0.18 if safe else 0.10))
+              fitted = ImageOps.contain(source, (size - 2 * margin, size - 2 * margin), Image.Resampling.LANCZOS)
+              fitted = fitted.convert("RGBA")
+              canvas.alpha_composite(fitted, ((size - fitted.width) // 2, (size - fitted.height) // 2))
+              return canvas
+
+          densities = {
+              "mipmap-mdpi": 1,
+              "mipmap-hdpi": 1.5,
+              "mipmap-xhdpi": 2,
+              "mipmap-xxhdpi": 3,
+              "mipmap-xxxhdpi": 4,
+          }
+          res = Path("android/app/src/main/res")
+          for folder, scale in densities.items():
+              target = res / folder
+              target.mkdir(parents=True, exist_ok=True)
+              size = int(48 * scale)
+              make_icon(size).save(target / "ic_launcher.png")
+              make_icon(size).save(target / "ic_launcher_round.png")
+              # Adaptive icon foreground uses a larger safe-zone canvas.
+              make_icon(int(108 * scale), safe=True).save(target / "ic_launcher_foreground.png")
+          PY
 
       - name: Sync Capacitor
         run: npx cap sync android
