@@ -66,25 +66,33 @@ input, select {
   table, th, td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
-/* پنجره‌ها */
+/* دکمه‌های عملیات، زیر جدول نتیجه و در یک ردیف افقی */
 .float-container {
-  position: fixed;
-  bottom: 250px;
-  right: 20px;
+  position: static;
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
   gap: 10px;
-  z-index: 100;
+  width: 100%;
+  max-width: 600px;
+  margin: 12px auto 20px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  z-index: 1;
 }
 
 .float-btn {
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
+  flex: 0 1 48px;
+  min-width: 0;
   border: none;
   border-radius: 50%;
   background-color: #2563EB;
   color: #fff;
-  font-size: 24px;
+  font-size: 22px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -164,6 +172,6 @@ input, select {
   100%{opacity:0;visibility:hidden;}
 }
 @media (max-width: 420px) {
-  .float-container { gap: 5px; padding: 0 4px; }
-  .float-btn { width: 46px; height: 46px; flex-basis: 46px; font-size: 21px; }
+  .float-container { gap: 6px; }
+  .float-btn { width: 42px; height: 42px; flex-basis: 42px; font-size: 19px; }
 }
