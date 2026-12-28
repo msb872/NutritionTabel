@@ -54,7 +54,7 @@ jobs:
 
       - name: Generate Android launcher icons from company logo
         run: |
-          python3 -m pip install --user Pillow
+          python3 -m pip install --break-system-packages Pillow
           python3 - <<'PY'
           from pathlib import Path
           from PIL import Image, ImageOps
